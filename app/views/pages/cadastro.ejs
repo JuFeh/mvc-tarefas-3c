@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title><%= tituloAba %></title>
+</head>
+
+<body>
+
+    <h1><%= tituloPagina %></h1>
+<% if (typeof erros !== 'undefined' && erros.length > 0) { %>
+    <nav style="padding:10px; margin-bottom:15px; background:#f8d7da; color:#721c24; border:1px solid #f5c6cb; border-radius:5px;">
+        <% erros.forEach(function(erro){ %>
+            <nav><%= erro.msg %></nav>
+        <% }) %>
+    </nav>
+<% } %>
+    <form action="/cadastro" method="POST">
+
+        <input
+            type="hidden"
+            name="id"
+            id="id"
+            value="<%= tarefa.id_tarefa %>">
+
+        <label for="tarefa">Tarefa:</label>
+        <br>
+
+        <textarea
+            name="tarefa"
+            id="tarefa"
+            rows="4"
+            cols="50"><%= tarefa.nome_tarefa || "" %></textarea>
+
+        <br><br>
+
+        <label for="prazo">Prazo:</label>
+        <br>
+
+        <input
+            type="date"
+            name="prazo"
+            id="prazo"
+            value="<%= tarefa.prazo_tarefa ? moment(tarefa.prazo_tarefa).format('YYYY-MM-DD') : '' %>">
+
+        <br><br>
+
+        <% let selecionado = ["","","","",""]; %>
+        <% selecionado[tarefa.situacao_tarefa] = "selected"; %>
+
+        <label for="situacao">Situação:</label>
+        <br>
+
+        <select name="situacao" id="situacao">
+            <option value="0" <%= selecionado[0] %>>Cancelada</option>
+            <option value="1" <%= selecionado[1] %>>Pendente</option>
+            <option value="2" <%= selecionado[2] %>>Iniciada</option>
+            <option value="3" <%= selecionado[3] %>>Finalizada</option>
+            <option value="4" <%= selecionado[4] %>>Em atraso</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+            Salvar
+        </button>
+
+    </form>
+
+</body>
+
+</html>
